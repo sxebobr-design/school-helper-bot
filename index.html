@@ -10,101 +10,49 @@
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       background: #f0f2f5;
       color: #1c1e21;
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
+      height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column;
     }
     .header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: white;
-      padding: 18px 20px 16px;
+      color: white; padding: 18px 20px 16px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     .header h1 { font-size: 19px; font-weight: 700; }
     .header p { font-size: 13px; opacity: 0.85; margin-top: 3px; }
     #log {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      flex: 1; overflow-y: auto; padding: 18px 16px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .msg {
-      max-width: 90%;
-      padding: 12px 15px;
-      border-radius: 16px;
-      font-size: 15px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
+      max-width: 90%; padding: 12px 15px; border-radius: 16px;
+      font-size: 15px; line-height: 1.45; white-space: pre-wrap; word-break: break-word;
     }
-    .user {
-      align-self: flex-end;
-      background: #2563eb;
-      color: white;
-      border-bottom-right-radius: 5px;
-    }
-    .bot {
-      align-self: flex-start;
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-bottom-left-radius: 5px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
+    .user { align-self: flex-end; background: #2563eb; color: white; border-bottom-right-radius: 5px; }
+    .bot { align-self: flex-start; background: white; border: 1px solid #e5e7eb; border-bottom-left-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     .quick {
-      display: flex;
-      gap: 8px;
-      padding: 0 16px 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      display: flex; gap: 8px; padding: 0 16px 12px;
+      overflow-x: auto; scrollbar-width: none;
     }
     .quick::-webkit-scrollbar { display: none; }
     .quick button {
-      flex: none;
-      background: white;
-      border: 1px solid #d1d5db;
-      border-radius: 20px;
-      padding: 8px 14px;
-      font-size: 13.5px;
-      color: #1e3a8a;
-      font-weight: 500;
-      cursor: pointer;
+      flex: none; background: white; border: 1px solid #d1d5db;
+      border-radius: 20px; padding: 8px 14px; font-size: 13.5px;
+      color: #1e3a8a; font-weight: 500; cursor: pointer;
     }
     .quick button:active { background: #dbeafe; }
     .composer {
-      background: white;
-      border-top: 1px solid #e5e7eb;
-      padding: 12px 14px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
+      background: white; border-top: 1px solid #e5e7eb;
+      padding: 12px 14px; display: flex; gap: 10px; align-items: center;
     }
     input {
-      flex: 1;
-      height: 46px;
-      border-radius: 23px;
-      border: 1px solid #d1d5db;
-      padding: 0 18px;
-      font-size: 15px;
-      outline: none;
-      background: #f9fafb;
+      flex: 1; height: 46px; border-radius: 23px; border: 1px solid #d1d5db;
+      padding: 0 18px; font-size: 15px; outline: none; background: #f9fafb;
     }
-    input:focus {
-      border-color: #2563eb;
-      background: white;
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
-    }
+    input:focus { border-color: #2563eb; background: white; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
     #send {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: none;
-      background: #2563eb;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
+      width: 46px; height: 46px; border-radius: 50%; border: none;
+      background: #2563eb; color: white; font-size: 18px; cursor: pointer;
     }
     #send:disabled { opacity: 0.4; }
   </style>
@@ -134,7 +82,8 @@
   </div>
 
   <script>
-    const answers = [
+    // === "БАЗА ДАННЫХ" (просто JSON внутри файла) ===
+    const DB = [
       {
         keys: ["расписан", "звонк", "урок", "во сколько", "начало уроков"],
         text: `Расписание звонков:\n\n1 урок: 08:30 – 09:15\n2 урок: 09:25 – 10:10 (перемена 20 мин)\n3 урок: 10:30 – 11:15 (перемена 20 мин)\n4 урок: 11:35 – 12:20\n5 урок: 12:35 – 13:20\n6 урок: 13:35 – 14:20\n7 урок: 14:30 – 15:15\n\nДля кадетских классов после 7 урока — продлёнка и кадетский компонент с 15:30 до 17:00.\nВход в школу открыт с 07:45.`
@@ -189,10 +138,8 @@
 
     function getAnswer(text) {
       const q = text.toLowerCase().trim();
-      for (const item of answers) {
-        if (item.keys.some(k => q.includes(k))) {
-          return item.text;
-        }
+      for (const item of DB) {
+        if (item.keys.some(k => q.includes(k))) return item.text;
       }
       return fallback;
     }
@@ -219,7 +166,7 @@
         addMsg(getAnswer(text), false);
         sendBtn.disabled = false;
         input.focus();
-      }, 280);
+      }, 220);
     }
 
     sendBtn.onclick = () => send(input.value.trim());
